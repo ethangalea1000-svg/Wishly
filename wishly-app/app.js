@@ -94,6 +94,7 @@
     async function openList(id) {
       const requestVersion = ++state.detailLoadVersion;
       state.selected = id; renderLists();
+      const requestVersion = ++state.detailLoadVersion;
       try {
         const result = await api("lists/" + encodeURIComponent(id));
         if (requestVersion !== state.detailLoadVersion || state.selected !== id) return;
