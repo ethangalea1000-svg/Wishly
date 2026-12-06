@@ -15,8 +15,9 @@
     .brand{font-weight:850;letter-spacing:-.05em;font-size:1.45rem;color:var(--ink);text-decoration:none}.brand span{color:var(--accent)}.wrap{width:min(1080px,calc(100% - 2rem));margin:2.25rem auto 4rem}
     h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;margin:.1rem 0 .5rem}h2{font-size:1.2rem;margin:0 0 1rem}p{line-height:1.6}.muted{color:var(--muted)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:clamp(1rem,3vw,1.6rem);box-shadow:0 12px 36px #31256b0a}
     .layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:1rem;align-items:start}.stack{display:grid;gap:1rem}.field{display:grid;gap:.35rem;margin-bottom:.85rem}label{font-weight:650;font-size:.93rem}input,textarea,select{width:100%;border:1px solid #cfc9e1;border-radius:.7rem;padding:.75rem .8rem;background:#fff;color:var(--ink)}textarea{min-height:5rem;resize:vertical}
-    .btn{border:0;border-radius:.75rem;background:var(--accent);color:#fff;font-weight:700;padding:.75rem 1rem}.btn:hover{background:var(--accent-hover)}.btn.secondary{background:#efecfb;color:#342b68}.btn.secondary:hover{background:#e3def7}.btn.danger{background:#fff0f3;color:var(--danger)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn{border:0;border-radius:.75rem;background:var(--accent);color:#fff;font-weight:700;padding:.75rem 1rem}.btn{transition:transform .12s ease,background .15s ease}.btn:hover{background:var(--accent-hover)}.btn:active:not(:disabled){transform:scale(.97);transition-duration:.06s}.btn.secondary{background:#efecfb;color:#342b68}.btn.secondary:hover{background:#e3def7}.btn.danger{background:#fff0f3;color:var(--danger)}.btn:disabled{opacity:.55;cursor:not-allowed}
     .row{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.between{justify-content:space-between}.hidden{display:none!important}.notice{padding:.8rem 1rem;border-radius:.7rem;background:#f0edff;color:#342b68;margin:.8rem 0}.notice.error{background:#fff0f3;color:#8f203c}.list-buttons{display:grid;gap:.5rem}.list-choice{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:.85rem;color:var(--ink)}.list-choice[aria-current=true]{border-color:var(--accent);background:#f5f2ff}.list-choice strong{display:block}.gift{border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin:.65rem 0}.gift h3{font-size:1rem;margin:0 0 .3rem;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:2rem;background:#f0edff;padding:.2rem .55rem;font-size:.8rem;color:#40347e}.empty{padding:1.3rem;text-align:center;border:1px dashed #cfc9e1;border-radius:.8rem;color:var(--muted)}.footer{margin-top:2rem;text-align:center;font-size:.88rem;color:var(--muted)}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
     @media(max-width:720px){.layout{grid-template-columns:1fr}.top{padding:.9rem 1rem}.wrap{margin-top:1.3rem}.top .row{gap:.4rem}}
   </style>
 </head>
@@ -25,8 +26,6 @@
     <a class="brand" href="./" aria-label="Wishly, accueil">wish<span>ly</span></a>
     <div class="row">
       <span id="accountLabel" class="muted" aria-live="polite"></span>
-      <button id="exportBtn" class="btn secondary hidden" type="button">Exporter mes données</button>
-      <button id="deleteAccountBtn" class="btn danger hidden" type="button">Supprimer mon compte</button>
       <button id="exportBtn" class="btn secondary hidden" type="button">Exporter mes données</button>
       <button id="deleteAccountBtn" class="btn danger hidden" type="button">Supprimer mon compte</button>
       <button id="logoutBtn" class="btn secondary hidden" type="button">Déconnexion</button>
